@@ -1,0 +1,80 @@
+.subtitle-rich-editor .ProseMirror {
+  min-height: 5.5rem;
+  padding: 0.4rem;
+  border-radius: 0.4rem;
+  border: 1px solid color-mix(in oklab, var(--fallback-bc, oklch(20% 0.01 264)) 15%, transparent);
+  outline: none;
+  white-space: pre-wrap;
+}
+
+.subtitle-rich-editor .ProseMirror:focus {
+  border-color: color-mix(in oklab, var(--fallback-p, oklch(55% 0.3 240)) 45%, transparent);
+}
+
+.subtitle-rich-editor__bubble {
+  z-index: 40;
+}
+
+.subtitle-rich-editor__bubble-panel {
+  background: color-mix(in oklab, var(--fallback-b1, oklch(28.669% 0.02094 257.305)) 85%, white 15%);
+}
+
+.word-token {
+  background: var(--word-token-bg, color-mix(in oklab, var(--fallback-bc, oklch(20% 0.01 264)) 6%, transparent));
+  border-radius: 0.2rem;
+  border-bottom: 1px dotted color-mix(in oklab, var(--fallback-bc, oklch(20% 0.01 264)) 45%, transparent);
+  padding: 0 0.05rem;
+}
+
+.word-token-timed {
+  background: var(--word-token-bg, rgba(255, 255, 255, 0.04));
+  /* border-bottom: 1px solid color-mix(in oklab, var(--fallback-wa, oklch(85% 0.13 90)) 80%, transparent); */
+  border-radius: 0.35rem;
+}
+
+.word-token-special {
+  border-bottom: 2px solid color-mix(in oklab, var(--fallback-er, oklch(60% 0.25 25)) 70%, transparent);
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #0ea5e9;
+}
+
+@keyframes floating-alert-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.floating-alert-enter {
+  animation: floating-alert-enter 220ms ease-out;
+}

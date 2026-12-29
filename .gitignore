@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+
+# Build output and packaged Electron artifacts
+dist/
+build/
+release/
+out/
+
+# Logs and runtime dumps
+*.log
+logs/
+*.log.*
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# Coverage and test output
+coverage/
+.nyc_output/
+
+# TypeScript / tool caches
+*.tsbuildinfo
+.eslintcache
+.cache/
+.parcel-cache/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Operating-system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100/
+.Trashes/
+ehthumbs.db
+Thumbs.db
+
+# IDE and editor files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# User media and subtitle content
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.srt
+*.ass

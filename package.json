@@ -1,0 +1,81 @@
+{
+	"name": "subembedder",
+	"productName": "SubEmbedder",
+	"version": "1.0.0",
+	"description": "App de escritorio para transcribir video con Whisper, generar ASS y quemar subtitulos.",
+	"homepage": "https://github.com/displaynone/subembedder",
+	"author": {
+		"name": "displaynone"
+	},
+	"main": "dist/main.js",
+	"scripts": {
+		"clean": "rm -rf dist",
+		"build:css": "tailwindcss -i src/app.css -o dist/styles.css",
+		"build:css:watch": "tailwindcss -i src/app.css -o dist/styles.css --watch",
+		"build:main": "esbuild src/main.ts src/preload.ts src/videoPipeline.ts --outdir=dist --platform=node --format=cjs --sourcemap",
+		"build:main:watch": "esbuild src/main.ts src/preload.ts src/videoPipeline.ts --outdir=dist --platform=node --format=cjs --sourcemap --watch",
+		"build:renderer": "esbuild src/renderer.tsx --bundle --outfile=dist/renderer.js --platform=browser --format=iife --sourcemap",
+		"build:renderer:watch": "esbuild src/renderer.tsx --bundle --outfile=dist/renderer.js --platform=browser --format=iife --sourcemap --watch",
+		"copy:assets": "node scripts/copy-assets.mjs",
+		"copy:assets:watch": "node scripts/watch-assets.mjs",
+		"build": "npm run clean && npm run build:css && npm run build:main && npm run build:renderer && npm run copy:assets",
+		"dev": "npm run build && bash -lc 'npm run build:css:watch & npm run build:main:watch & npm run build:renderer:watch & npm run copy:assets:watch & electron .; kill 0'",
+		"typecheck": "tsc --noEmit",
+		"start": "npm run dev",
+		"start:prod": "npm run build && electron .",
+		"pack:linux": "npm run build && electron-builder --publish never --linux dir -c.electronDist=node_modules/electron/dist -c.electronVersion=$(node -p \"require('./node_modules/electron/package.json').version\")",
+		"dist:deb": "npm run build && electron-builder --publish never --linux deb -c.electronDist=node_modules/electron/dist -c.electronVersion=$(node -p \"require('./node_modules/electron/package.json').version\")"
+	},
+	"dependencies": {
+		"@tiptap/core": "^2.27.2",
+		"@tiptap/extension-color": "^2.27.2",
+		"@tiptap/extension-highlight": "^2.27.2",
+		"@tiptap/extension-text-style": "^2.27.2",
+		"@tiptap/pm": "^2.27.2",
+		"@tiptap/react": "^2.27.2",
+		"@tiptap/starter-kit": "^2.27.2",
+		"adm-zip": "^0.5.16",
+		"jassub": "^2.4.1",
+		"lucide-react": "^1.7.0",
+		"react": "^19.1.1",
+		"react-dom": "^19.1.1",
+		"zustand": "^5.0.11"
+	},
+	"devDependencies": {
+		"@tailwindcss/cli": "^4.2.0",
+		"@types/node": "^24.4.0",
+		"@types/react": "^19.1.12",
+		"@types/react-dom": "^19.1.9",
+		"daisyui": "^5.5.18",
+		"electron": "^36.3.0",
+		"electron-builder": "^25.1.8",
+		"esbuild": "^0.25.9",
+		"tailwindcss": "^4.2.0",
+		"typescript": "^5.9.2"
+	},
+	"build": {
+		"appId": "com.subembedder.app",
+		"productName": "SubEmbedder",
+		"directories": {
+			"output": "release"
+		},
+		"files": [
+			"dist/**/*",
+			"node_modules/**/*",
+			"package.json"
+		],
+		"linux": {
+			"publish": null,
+			"target": [
+				"deb"
+			],
+			"icon": "assets/icons",
+			"category": "AudioVideo",
+			"artifactName": "${name}_${version}_${arch}.${ext}"
+		},
+		"deb": {
+			"maintainer": "SubEmbedder",
+			"priority": "optional"
+		}
+	}
+}
